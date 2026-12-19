@@ -1,0 +1,44 @@
+/* Vagtbytte-specific extensions can be added here; shared history styles are in assets/history.css. */
+
+.coverage-demo-actions {display:grid;gap:10px}
+.coverage-demo-actions small {font-size:12px;color:#64748b}
+.coverage-demo-actions .outline {font-size:13px}
+
+/* Whole-shift transfer request, intentionally distinct from the colleague picker. */
+.request-new-transfer {display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px}
+.transfer-form {display:grid;gap:12px;min-width:0}
+.transfer-intro {font-size:13px}
+.transfer-choices {min-inline-size:0;margin:0;padding:0;border:1px solid var(--border);border-radius:13px;overflow:auto;max-height:290px;display:grid;gap:0;overscroll-behavior:contain}
+.transfer-form .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.transfer-choice {display:grid;grid-template-columns:39px 3px minmax(0,1fr) 20px;align-items:center;gap:11px;padding:12px;border-bottom:1px solid var(--border);cursor:pointer}
+.transfer-choice:last-child {border-bottom:0}
+.transfer-choice:hover {background:#f8fafc}
+.transfer-choice:has(input:checked) {background:#edf5fe;box-shadow:inset 0 0 0 1px #a5cff1}
+.transfer-choice:focus-within {outline:2px solid var(--action-blue);outline-offset:-2px}
+.transfer-choice-date {display:grid;justify-items:center;gap:1px}
+.transfer-choice-date strong {font-size:21px;font-weight:650;line-height:1.2}
+.transfer-stripe {align-self:stretch;border-radius:4px;background:var(--loc)}
+.transfer-choice-info {display:grid;gap:4px;min-width:0}
+.transfer-choice-info b {font-weight:650;overflow-wrap:anywhere}
+.transfer-choice-info>span {font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}
+.transfer-choice-info>span small {font-weight:400}
+.transfer-choice-info .icon {width:14px;height:14px}
+.transfer-choice input {accent-color:var(--action-blue);width:18px;height:18px;margin:0}
+.transfer-selected,.transfer-detail-locations {display:grid;gap:9px;padding:12px;border-radius:10px;background:var(--bg)}
+.transfer-location-list {display:grid;gap:8px}
+.transfer-location-row {display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:6px;font-size:12px}
+.transfer-location-row .icon {width:14px;height:14px;color:var(--muted)}
+.transfer-location-row b {font-weight:550}
+.transfer-location-row small {white-space:nowrap;font-variant-numeric:tabular-nums}
+.transfer-reason-label {display:grid;gap:7px;font-size:13px;font-weight:550}
+.transfer-reason-label textarea {min-height:84px;font-weight:400;resize:vertical}
+.transfer-info {display:flex;align-items:flex-start;gap:9px;padding:12px;border-radius:10px;background:#edf5fe;color:#285d91}
+.transfer-info .icon {margin-top:2px}
+#request-modal-content .transfer-info p {color:#285d91;font-size:12px;line-height:1.5}
+.transfer-form #transfer-selection:empty,.transfer-form #transfer-error:empty {display:none}
+.transfer-reject {color:#b42318;border-color:#efcaca}
+@media(max-width:767px){
+ .transfer-choice {padding:10px;gap:8px;grid-template-columns:32px 3px minmax(0,1fr) 18px}
+ .transfer-location-row {font-size:12px}
+}
+#app.mobile

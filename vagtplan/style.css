@@ -1,0 +1,238 @@
+/* Page-specific styles; typography, cards, buttons and header come from theme.css. */
+.vagtplan-content {gap:14px}
+.page-title {min-height:44px}
+.filter-btn {font-size:13px;padding:10px 14px;min-height:42px}
+.filter-dot {width:6px;height:6px;background:var(--blue);border-radius:50%}
+.card.change-notice {display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px}
+.change-notice b {font-weight:600}
+.change-notice small {font-size:13px}
+.notice-symbol {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:#fcf7eb;color:#b87916}
+.notice-symbol .icon {width:20px;height:20px}
+.change-link {display:flex;align-items:center;gap:4px;white-space:nowrap;min-height:40px;font-weight:550}
+.card.filters {display:flex;flex-direction:row;align-items:end;flex-wrap:wrap}
+.filters label {display:grid;gap:6px;min-width:170px;flex:1;font-size:13px;color:var(--muted)}
+.filters select {width:100%;font-size:14px;color:#171717}
+.filters .link {min-height:40px;white-space:nowrap}
+.calendar-card {gap:12px}
+.calendar-toolbar {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.period-control {display:flex;align-items:center;gap:8px;min-width:0}
+.period-control h2 {white-space:nowrap;font-size:20px}
+.arrow-btn {display:grid;place-items:center;flex:none;width:36px;height:36px;padding:8px;border:0;color:var(--muted);background:transparent}
+.arrow-btn:hover {background:var(--light);color:var(--blue)}
+.arrow-btn .icon {width:18px;height:18px}
+.today-btn {min-height:36px;padding:7px 12px;font-size:12px;border-radius:9px;margin-left:4px}
+.view-tabs {display:flex;gap:3px;background:#f3f5f8;border-radius:11px;padding:4px}
+.view-tabs button {border:0;background:transparent;color:var(--muted);border-radius:8px;padding:8px 18px;font-size:13px;min-height:36px}
+.view-tabs button.selected {background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px #11182710}
+.calendar-summary {display:flex;align-items:center;gap:12px;color:#606060;font-size:13px}
+.calendar-summary b {color:#171717;font-weight:600}
+.summary-divider {height:13px;width:1px;background:#dfe3e6}
+.location-legend,.calendar-legend {display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#606060;font-size:12px}
+.location-legend {padding:10px 0;border-top:1px solid #e0e3e6}
+.location-legend button {display:flex;gap:6px;align-items:center;border:0;padding:5px 0;color:#606060;background:none;font-size:12px}
+.location-legend button[aria-pressed=true] {color:var(--blue);font-weight:600}
+.location-legend button.dim {opacity:.55}
+.location-legend i,.summary-location i {width:9px;height:9px;display:inline-block;border-radius:50%;flex:none}
+.multi-dot {background:conic-gradient(#26916d 0 33%,#168da5 33% 66%,#be477c 66%)}
+.calendar-legend {border-top:1px solid #e0e3e6;padding-top:14px}
+.calendar-legend span {display:flex;align-items:center;gap:5px}
+.calendar-legend .icon {color:var(--muted)}
+.calendar-weekdays,.calendar-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekdays {text-align:center;padding:0 0 8px;color:#606060;font-size:12px}
+.calendar-week {grid-template-rows:28px repeat(var(--lanes),minmax(75px,auto));margin-bottom:5px}
+.day-cell {border:1px solid #e0e3e6;border-radius:10px;background:#fff;text-align:center;padding:5px;min-width:0;color:#606060;grid-row:1/-1}
+.day-cell.outside {background:#f8f9fb;color:#a6aeb8}
+.day-number {display:inline-grid;place-items:center;width:24px;height:24px;line-height:1;font-size:12px;border-radius:50%}
+.today-cell {background:#f3f8fc!important;border-color:#a5cff1}
+.today-cell .day-number {background:var(--blue);color:white;font-weight:600}
+.calendar-event {align-self:stretch;z-index:1;display:grid;align-content:start;gap:4px;min-width:0;text-align:left;background:var(--tint);border:0;border-left:3px solid var(--loc);border-radius:7px;margin:2px 4px 5px;padding:7px;color:#263443;font-size:12px}
+.calendar-event.multi-day {border-left:0;border-top:3px solid var(--loc)}
+.event-label {font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shift-time {font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;line-height:1.3}
+.overnight {display:flex;align-items:center;gap:6px}
+.overnight i {min-width:3px;flex:1;height:1px;background:var(--loc)}
+.event-icons {display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#586674}
+.event-icons .icon {width:13px;height:13px}
+.week-large {grid-template-rows:34px repeat(var(--lanes),minmax(150px,auto))}
+.week-large .calendar-event {padding:9px 8px;gap:6px}
+.week-status .shift-status {white-space:normal}
+.week-status {display:block}
+.shift-status {display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.4;white-space:nowrap;vertical-align:middle}
+.shift-status .icon {width:14px;height:14px}
+.done {color:#059669}
+.warn {color:#a76b12}
+.blue {color:var(--blue)}
+.week-group {color:#64748b;font-size:12px;font-weight:600;margin:12px 0 7px;text-transform:uppercase;letter-spacing:.3px}
+/* Liste: three aligned rows — context/status, shift/time, equipment/actions. */
+.shift-list-card {
+ display:grid;grid-template-columns:74px 4px minmax(0,1fr);
+ align-items:stretch;gap:14px;border:1px solid #e0e3e6;border-radius:13px;
+ padding:14px 16px;margin-bottom:8px;min-width:0;background:#fff;
+}
+.shift-list-card.list-today {background:#f3f8fc;border-color:#a5cff1}
+.list-date {display:grid;align-content:start;justify-items:center;text-align:center;gap:3px;padding-top:3px;min-width:0}
+.list-date strong {font-variant-numeric:tabular-nums;font-size:23px;font-weight:650;letter-spacing:-.7px;line-height:1.2;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.list-date small {font-size:12px;line-height:1.35}
+.location-stripe {align-self:stretch;border-radius:4px;background:var(--loc)}
+.list-body {display:grid;min-width:0;gap:10px}
+.list-head {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
+.list-context {display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0;color:#606060;font-size:12px;line-height:18px}
+.list-type {display:inline-flex;align-items:center;gap:6px;color:#536273;font-weight:550;white-space:nowrap;line-height:18px}
+.list-type .icon {width:15px;height:15px;color:#64748b}
+.list-task {display:inline-flex;align-items:center;gap:7px;color:#606060}
+.list-task::before {content:"";width:3px;height:3px;border-radius:50%;background:#a2abb5;flex:none}
+.list-status {flex:none;max-width:48%;text-align:right;line-height:18px}
+.list-status .shift-status {justify-content:flex-end;align-items:center;line-height:18px;white-space:normal}
+.list-main {display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.list-name {font-size:16px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;letter-spacing:-.15px}
+.list-time-group {display:inline-flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:nowrap}
+.list-time-group .shift-time {font-size:17px;line-height:1.35;letter-spacing:-.25px}
+.list-time-group .overnight {display:inline-flex;gap:6px;align-items:center}
+.list-time-group .overnight i {width:24px;flex:none;min-width:10px}
+.list-hours {display:inline-flex;align-items:center;gap:7px;color:#606060;font-size:12px;white-space:nowrap}
+.list-hours::before {content:"";width:3px;height:3px;border-radius:50%;background:#a2abb5;flex:none}
+.list-footer {display:flex;align-items:center;justify-content:space-between;gap:8px 14px;min-width:0;border-top:1px solid #eef0f3;padding-top:8px}
+.list-equipment {display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;min-width:0;flex:1}
+.list-meta {display:inline-flex;align-items:center;gap:7px;color:#606060;font-size:12px;line-height:1.45;min-width:0}
+.list-meta .icon {width:15px;height:15px;color:#64748b;flex-shrink:0;margin:0}
+.list-actions {display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;margin-left:auto}
+.list-detail-btn {width:36px;height:36px;padding:8px}
+.swap-btn {min-height:36px;font-size:12px;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.swap-btn .icon {width:15px;height:15px}
+.empty-state {display:grid;justify-items:center;gap:10px;color:var(--muted);text-align:center;padding:36px 12px}
+.empty-state>.icon {width:24px;height:24px}
+.mobile-week-strip {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.mobile-week-strip>div {display:grid;justify-items:center;gap:4px;padding:7px 2px;border:1px solid #e0e3e6;border-radius:8px;min-width:0;min-height:69px}
+.mobile-week-strip small {font-size:11px}
+.mobile-week-strip span {display:flex;gap:3px}
+.mobile-week-strip i {width:6px;height:6px;border-radius:50%}
+dialog {position:fixed;inset:0;margin:auto;padding:0;border:1px solid #e0e3e6;border-radius:18px;width:min(500px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;color:#171717;box-shadow:0 20px 70px #0003}
+dialog::backdrop {background:#11182755;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal-open {overflow:hidden}
+#modal-content {display:grid;gap:14px;padding:24px}
+.modal-heading h2 {font-size:21px}
+.close-btn {display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#f3f5f8;color:#64748b;padding:8px}
+.close-btn .icon {width:18px;height:18px}
+.change-panel {display:grid;gap:12px;padding:14px;background:#fcf7eb;border:1px solid #f0dfb9;border-radius:12px;color:#80501a}
+.change-panel .notice-symbol {width:30px;height:30px;background:#f6ead1}
+.changed-times {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.changed-times>div {display:grid;gap:4px}
+.changed-times small {font-size:12px;color:#80501a}
+.changed-times b,.changed-times del {font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.changed-times del {color:#967b52}
+.mobile .calendar-toolbar {display:grid;gap:10px}
+.mobile .period-control {justify-content:center;gap:3px}
+.mobile .period-control h2 {font-size:16px}
+.mobile .period-control .arrow-btn {width:30px}
+.mobile .view-tabs button {flex:1;padding:8px 12px}
+.mobile .location-legend,.mobile .calendar-legend {gap:5px 10px}
+.mobile .calendar-week {gap:2px;grid-template-rows:27px repeat(var(--lanes),minmax(36px,auto))}
+.mobile .calendar-weekdays {gap:2px;font-size:11px}
+.mobile .calendar-event {font-size:10px;gap:3px;padding:3px;margin:1px 2px 4px;border-left-width:2px}
+.mobile .calendar-event.month-event:not(.multi-day) .event-label,.mobile .calendar-event.month-event:not(.multi-day) .shift-time {display:none}
+.mobile .calendar-event.month-event:not(.multi-day) {align-content:center;justify-items:center}
+.mobile .calendar-event.month-event:not(.multi-day):before {content:"";width:7px;height:7px;background:var(--loc);border-radius:50%}
+.mobile .calendar-event.month-event .event-icons {display:none}
+.mobile .calendar-event.month-event.multi-day .event-label {font-size:9px}
+.mobile .calendar-event.month-event.multi-day .overnight {gap:2px;font-size:9px}
+.mobile .day-cell {border-radius:7px}
+/* The compact version keeps the same logical order on mobile. */
+.mobile .shift-list-card {grid-template-columns:60px 3px minmax(0,1fr);gap:10px;padding:12px}
+.mobile .list-date strong {font-size:19px}
+.mobile .list-date small {font-size:11px;overflow-wrap:anywhere}
+.mobile .list-head {gap:6px}
+.mobile .list-context {font-size:11px;gap:3px 6px}
+.mobile .list-type .icon,.mobile .list-status .icon {width:14px;height:14px}
+.mobile .list-status {max-width:50%}
+.mobile .list-status .shift-status {font-size:11px;line-height:16px}
+.mobile .list-main {gap:3px}
+.mobile .list-name {font-size:15px}
+.mobile .list-time-group {gap:6px}
+.mobile .list-time-group .shift-time {font-size:15px}
+.mobile .list-time-group .overnight i {width:13px}
+.mobile .list-hours {font-size:11px;gap:5px}
+.mobile .list-footer {flex-wrap:wrap;gap:6px;padding-top:8px}
+.mobile .list-equipment {flex-basis:100%;gap:7px 12px}
+.mobile .list-actions {margin-left:auto}
+.mobile .list-actions .arrow-btn {width:44px;height:44px}
+.mobile .list-actions .swap-btn {min-height:44px}
+.mobile .list-meta {font-size:11px}
+.mobile .card.change-notice {gap:8px;padding:12px}
+.mobile .change-notice b {font-size:12px}
+.mobile .change-notice small,.mobile .change-link {font-size:11px}
+.mobile .notice-symbol {width:30px;height:30px}
+.mobile .notice-symbol .icon {width:17px;height:17px}
+@media (max-width:900px) and (min-width:768px) {
+ .shift-list-card {grid-template-columns:70px 4px minmax(0,1fr);gap:10px;padding:12px}.list-equipment {gap:6px 12px}
+ .calendar-event {padding:5px;font-size:11px;gap:3px}
+ .event-icons {gap:3px}
+ .period-control h2 {font-size:18px}
+}
+@media(max-width:767px){#modal-content{padding:18px}.modal-heading h2{font-size:18px}.changed-times b,.changed-times del{font-size:13px}}
+@media(min-width:768px) and (max-width:950px){
+ .calendar-event:not(.multi-day) .shift-time {white-space:normal;overflow-wrap:anywhere}
+}
+.calendar-event.multi-location {position:relative;border-left:0;padding-left:9px}
+.calendar-event.multi-location:after {content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:7px 0 0 7px;background:linear-gradient(#26916d 0 33%,#168da5 33% 66%,#be477c 66%)}
+.mobile .calendar-event.multi-location {padding-left:4px}
+.mobile-week-list {margin-top:14px}
+
+@media (max-width:360px) {
+ .mobile .shift-list-card {grid-template-columns:54px 3px minmax(0,1fr);gap:7px;padding:10px}
+ .mobile .list-date strong {font-size:17px}
+ .mobile .list-time-group {flex-wrap:wrap}
+ .mobile .list-status {max-width:52%}
+ .mobile .list-context {gap:3px}
+ .mobile .list-task::before {display:none}
+}
+
+/* Måned: compact title with a consistently placed status marker. */
+.event-head {display:flex;align-items:flex-start;justify-content:space-between;gap:4px;min-width:0}
+.event-head .event-label {flex:1;min-width:0}
+.month-status {display:inline-flex;flex:none;align-items:center;justify-content:flex-end;line-height:1}
+.month-status .shift-status {line-height:1}
+.month-status .icon {width:14px;height:14px}
+.event-icon {display:inline-flex;align-items:center;justify-content:center;flex:none}
+.event-icon .icon {width:14px;height:14px}
+
+/* Uge: status, location, time, duration and labelled shift type.
+   Task and uniform descriptions remain in Vagtdetaljer and Liste. */
+.week-event {align-content:start;gap:6px}
+.week-event .event-label {font-size:13px;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.week-status .shift-status {display:flex;align-items:flex-start;gap:5px;font-size:12px;line-height:1.35;white-space:normal}
+.week-status .shift-status .icon {margin-top:1px;flex:none}
+.week-status .shift-status>span {min-width:0;overflow-wrap:anywhere}
+.week-duration,.week-type {font-size:12px;color:#536273;line-height:1.4}
+.week-type {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.week-type .event-icon {color:#586674}
+.week-equipment {padding-top:6px;border-top:1px solid color-mix(in srgb,var(--loc) 19%,transparent);gap:8px}
+.week-equipment .event-icon>.icon {width:15px;height:15px}
+
+/* Calendar cells are compact on mobile; the week has a legible agenda below. */
+.mobile .calendar-event.month-event {position:relative}
+.mobile .calendar-event.month-event:not(.multi-day) {min-height:38px;padding-top:13px}
+.mobile .calendar-event.month-event:not(.multi-day) .event-head {position:absolute;top:3px;right:3px}
+.mobile .calendar-event.month-event .month-status .icon {width:10px;height:10px}
+.mobile .calendar-event.month-event.multi-day .event-head {gap:2px}
+.mobile .calendar-event.month-event.multi-day .event-label {min-width:0;flex:1}
+.mobile-week-list {display:grid;gap:10px}
+.mobile-week-item {display:grid;gap:6px}
+.mobile-week-date {font-size:12px;color:#64748b;font-weight:550}
+.mobile-week-date::first-letter {text-transform:uppercase}
+.mobile .mobile-week-list .week-event {
+ width:100%;margin:0;padding:12px;gap:7px;min-height:0;
+ font-size:14px;justify-items:stretch;text-align:left;
+}
+.mobile .mobile-week-list .week-event .event-label {font-size:15px}
+.mobile .mobile-week-list .week-event .shift-time {font-size:16px}
+.mobile .mobile-week-list .week-event .week-status .shift-status {font-size:12px}
+.mobile .mobile-week-list .week-event .week-duration,.mobile .mobile-week-list .week-event .week-type {font-size:12px}
+.mobile .mobile-week-list .week-event .event-icons {display:flex}
+.mobile .mobile-week-list .week-event.multi-day .overnight {gap:8px}
+.mobile .mobile-week-list .week-event.multi-location {padding-left:12px;border-left:0}
+@media(min-width:768px) and (max-width:950px){
+ .week-event .event-label {font-size:12px}
+ .week-status .shift-status,.week-type,.week-duration {font-size:11px}
+ .week-equipment {gap:5px}
+ .week-equipment .event-icon>.icon {width:13px;height:13px}
+}

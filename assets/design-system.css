@@ -1,0 +1,213 @@
+/* Shared visual contract. Loaded last; page styles control only their own content. */
+:root {
+ --blue:#0084e9;
+ --action-blue:#006fc9;
+ --ink:#171717;
+ --muted:#64748b;
+ --bg:#f3f5f8;
+ --border:#dfe3e8;
+ --light:#edf5fe;
+ --green:#07805e;
+ --amber:#96600c;
+ --red:#b42318;
+ --radius-card:18px;
+ --radius-control:11px;
+ --space-page:16px;
+ --space-card:16px;
+}
+body {font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+#app {width:calc(100% - 32px);max-width:1160px;margin:12px auto 24px;border:1px solid var(--border);border-radius:20px;overflow:visible;background:var(--bg)}
+#app:has(.focused) {min-height:0}
+#app>header {border-radius:19px 19px 0 0;padding:16px 16px 12px;box-shadow:none;border-bottom:1px solid var(--border)}
+#app>header .brand {font-size:24px;line-height:1.2;font-weight:750;letter-spacing:-.8px}
+#app>header .avatar {display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;font-size:12px;font-weight:600}
+#app>header .row {gap:10px}
+#app>header nav {gap:5px;margin-top:12px}
+#app>header nav .nav-item {min-height:44px;font-size:13px;font-weight:500;gap:7px;padding:10px 12px}
+#app>header .nav-item.is-active,footer .nav-item.is-active {color:var(--action-blue);font-weight:600}
+.content {padding:var(--space-page);gap:14px}
+.card {border-color:var(--border);border-radius:var(--radius-card);padding:var(--space-card);gap:14px}
+h1 {font-size:27px;font-weight:650;line-height:1.25;letter-spacing:-.45px}
+h2 {font-size:19px;font-weight:650;line-height:1.35;letter-spacing:-.2px}
+h3 {font-size:15px;font-weight:600;line-height:1.4}
+small,.muted {color:var(--muted);font-size:13px;line-height:1.5}
+button,input,select,textarea {font:inherit}
+.primary,.outline {min-height:44px;padding:10px 14px;border-radius:var(--radius-control);font-size:14px;font-weight:550;line-height:1.4;gap:8px;display:inline-flex;align-items:center;justify-content:center}
+.primary {background:var(--action-blue);border:1px solid var(--action-blue);color:#fff}
+.primary:hover:not(:disabled) {background:#005eae;filter:none}
+.outline {background:white;border:1px solid var(--action-blue);color:var(--action-blue)}
+.outline:hover:not(:disabled) {background:var(--light);filter:none}
+.link {color:var(--action-blue);font-weight:500}
+button:disabled,button.primary:disabled,button.outline:disabled {background:#f1f3f5!important;border-color:#e2e6ea!important;color:#8794a2!important;cursor:not-allowed}
+:where(button,a,summary,input,select,textarea):focus-visible {outline:2px solid var(--action-blue);outline-offset:3px}
+button:focus:not(:focus-visible) {outline:0}
+.icon {stroke-width:1.7;flex-shrink:0}
+.primary>.icon,.outline>.icon {width:17px;height:17px}
+.request-page-heading,.page-title {min-height:44px;gap:12px}
+.request-page-actions .outline,.request-page-actions .primary,.filter-btn {min-height:44px;padding:9px 13px;font-size:13px;white-space:nowrap}
+.request-section-head h2,.request-detail-card h2 {font-size:18px}
+.request-section-head h2>.icon,.request-detail-card h2>.icon {color:var(--blue)}
+.request-table th {font-size:12px;font-weight:600;letter-spacing:0;padding-top:12px;padding-bottom:12px}
+.request-table td {font-size:13px;line-height:1.5;padding-top:14px;padding-bottom:14px}
+.request-table tbody tr:hover {background:#f8fafc}
+.request-eye {color:var(--action-blue)}
+.request-eye:hover {background:var(--light)}
+.request-status {font-size:12px;gap:6px;border-radius:8px;font-weight:550;line-height:1.35}
+.request-status.pending {background:#fff5de;color:var(--amber)}
+.request-status.approved {background:#e8f7ef;color:var(--green)}
+.request-status.rejected {background:#fcebec;color:var(--red)}
+.request-status.neutral,.request-status.resolved {background:#f0f2f4;color:#536273}
+.shift-status.blue {color:var(--action-blue)}
+.shift-status.done {color:var(--green)}
+.shift-status.warn,.pending-note {color:var(--amber)}
+.shift-status.danger {color:var(--red)}
+.shift-status.muted {color:var(--muted)}
+.shift-status {font-weight:550}
+.change-notice .notice-symbol {background:var(--light);color:var(--action-blue)}
+.change-panel {background:#edf5fe;border-color:#d6e8fa;color:#245b8c}
+.success-result p {color:var(--muted)}
+.dialog,.shift-summary,.person.chosen {border-color:var(--border)}
+dialog {position:fixed;inset:0;margin:auto;padding:0;width:min(510px,calc(100% - 32px));max-width:510px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:18px;background:white;color:var(--ink);box-shadow:0 20px 70px #11182735}
+dialog::backdrop {background:#11182755;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#modal-content,#request-modal-content,#absence-modal-content {padding:24px;gap:16px}
+#start-modal-content>.card.dialog {padding:24px;border:0;border-radius:18px;gap:16px}
+.modal-heading h2,.request-modal-heading h2 {font-size:20px}
+.close-btn,.request-close {width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);color:var(--muted);display:grid;place-items:center;flex:none;padding:9px}
+.close-btn .icon,.request-close .icon {width:18px;height:18px}
+.focused {background:var(--bg)}
+.empty-state,.request-empty {color:var(--muted)}
+/* Demo selector lives outside the employee shell in standalone source pages. */
+body>.controls {display:flex;align-items:center;gap:14px;width:calc(100% - 32px);max-width:1160px;margin:12px auto 0;padding:8px 12px;background:white;border:1px dashed #cbd5e1;border-radius:12px}
+body>.controls label {display:block;flex:none;color:var(--muted);font-size:12px;font-weight:600}
+body>.controls select {flex:1;min-width:0;width:auto;border:1px solid var(--border);border-radius:9px;padding:7px 10px;color:#334155;background:white;font-size:12px}
+body[data-preview="true"]>.controls {display:none}
+/* A functional, shared notifications menu; no page-specific copy or duplicated state. */
+.notifications-menu {position:relative;flex:none}
+.notification-toggle {position:relative;width:40px;height:40px;list-style:none;border-radius:10px;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.notification-toggle::-webkit-details-marker {display:none}
+.notification-toggle .icon {width:22px;height:22px}
+.notifications-menu[open] .notification-toggle,.notification-toggle:hover {background:var(--light);color:var(--action-blue)}
+.notification-count {position:absolute;top:3px;right:2px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:2px solid white;border-radius:12px;font-size:9px;line-height:1;font-weight:700;color:white;background:var(--action-blue)}
+.notification-panel {position:absolute;right:-46px;top:calc(100% + 10px);width:min(380px,calc(100vw - 32px));z-index:40;border:1px solid var(--border);border-radius:15px;background:white;box-shadow:0 12px 35px #0f172a24;overflow:hidden}
+.notification-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 14px;border-bottom:1px solid #eef0f3}
+.notification-heading h2 {font-size:17px}
+.notification-mark-all {font-size:11px;white-space:nowrap;min-height:32px}
+.notification-items {display:grid;max-height:min(420px,65dvh);overflow:auto}
+.notification-item {display:flex;align-items:center;text-align:left;width:100%;gap:10px;min-height:68px;border:0;border-bottom:1px solid #eef0f3;border-radius:0;padding:12px;background:#fff;color:var(--ink)}
+.notification-item:last-child {border-bottom:0}
+.notification-item.unread {background:#f7fbff}
+.notification-item:hover {background:#f1f6fc;filter:none}
+.notification-symbol {width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--action-blue);background:var(--light)}
+.notification-symbol.warning {background:#fff5de;color:var(--amber)}
+.notification-symbol.success {background:#e8f7ef;color:var(--green)}
+.notification-symbol.danger {background:#fcebec;color:var(--red)}
+.notification-symbol .icon {width:18px;height:18px}
+.notification-copy {display:grid;gap:4px;flex:1;min-width:0}
+.notification-copy b {font-weight:600;font-size:13px;line-height:1.4}
+.notification-copy small {font-size:11px}
+.notification-item>.icon {width:15px;height:15px;color:var(--muted)}
+.notification-dot {width:7px;height:7px;flex:none;background:var(--action-blue);border-radius:50%}
+.notification-empty {display:grid;justify-items:center;gap:8px;padding:28px 14px;text-align:center;color:var(--muted)}
+.notification-empty>.icon {width:24px;height:24px}
+/* Compact layout: same information hierarchy, accessible bottom navigation. */
+#app.mobile {width:calc(100% - 16px);max-width:390px;padding-bottom:70px;margin:8px auto 12px;border-radius:15px}
+#app.mobile>header {border-radius:14px 14px 0 0;padding:12px}
+#app.mobile .content {padding:12px;gap:12px}
+#app.mobile .card:not(.requests-section):not(.calendar-card) {padding:14px;border-radius:15px}
+#app.mobile>footer {position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(390px,calc(100% - 16px));max-width:390px;z-index:25;box-shadow:0 -4px 14px #11182709;padding:6px 3px max(6px,env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:12px 12px 0 0;background:white}
+#app.mobile footer .nav-item {min-height:50px;gap:5px}
+#app.mobile .request-page-heading {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#app.mobile .request-page-actions {gap:6px}
+#app.mobile .request-page-actions .outline,#app.mobile .request-page-actions .primary,#app.mobile .filter-btn {min-height:44px;font-size:12px;padding:8px 10px}
+#app.mobile .request-eye {min-height:44px;min-width:44px}
+#app.mobile .request-table th,#app.mobile .request-table td {padding:0}
+#app.mobile .request-table .report-started-cell,#app.mobile .request-table .report-submitted-cell,#app.mobile .request-table .absence-period-cell {padding-top:9px}
+#app.mobile .notification-panel {right:-44px;width:min(350px,calc(100vw - 28px))}
+#app.mobile h1 {font-size:23px}
+#app.mobile h2 {font-size:18px}
+#app.mobile .request-section-head h2 {font-size:16px}
+@media(max-width:767px){
+ #app {width:calc(100% - 16px);margin-top:8px}
+ body>.controls {width:calc(100% - 16px);gap:8px;padding:8px}
+ body>.controls select {font-size:12px}
+ h1 {font-size:23px}
+ h2 {font-size:18px}
+ #modal-content,#request-modal-content,#absence-modal-content,#start-modal-content>.card.dialog {padding:18px;gap:14px}
+ .modal-heading h2,.request-modal-heading h2 {font-size:18px}
+ .filter-btn,.request-page-actions .outline,.request-page-actions .primary {min-height:44px}
+ .summary-times strong {font-size:24px}
+}
+
+.swap-error {font-size:12px;color:var(--red);line-height:1.5}
+.swap-error:empty {display:none}
+
+/* Shift details: the state is always visible immediately below the title. */
+.shift-detail-status {display:flex;align-items:center;justify-content:flex-start}
+.shift-detail-status .shift-status {display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 10px;font-size:13px;font-weight:600;line-height:1.35}
+.shift-detail-status .shift-status .icon {width:16px;height:16px}
+.shift-detail-status .blue {background:#edf5fe}
+.shift-detail-status .done {background:#e8f7ef}
+.shift-detail-status .warn {background:#fdf4e4}
+.shift-detail-status .danger {background:#fceceb}
+.shift-detail-status .muted {background:#f1f3f5}
+
+/* One action hierarchy: secondary, primary, then the neutral filter. */
+.request-page-actions {margin-left:auto;justify-content:flex-end;align-items:center}
+.request-page-actions .outline,.request-page-actions .primary,.page-title .filter-control {
+ min-height:44px;padding:9px 13px;font-size:13px;font-weight:550;gap:7px;border-radius:var(--radius-control);line-height:1.4
+}
+.request-page-actions .icon,.page-title .filter-control .icon {width:17px;height:17px}
+.outline.filter-control {color:#475569;border-color:#cdd5df;background:white}
+.outline.filter-control:hover:not(:disabled),.outline.filter-control[aria-expanded="true"] {background:#f1f3f5;border-color:#aab7c6;color:#334155}
+.outline.filter-control .filter-dot {flex:none;background:var(--action-blue)}
+.outline.destructive {color:#b42318;border-color:#e6b6b3;background:white}
+.outline.destructive:hover:not(:disabled) {background:#fceceb;border-color:#b42318;color:#b42318}
+.primary.destructive {color:white;background:#b42318;border-color:#b42318}
+.primary.destructive:hover:not(:disabled) {background:#912018;border-color:#912018}
+#app.mobile .request-page-heading.transfer-heading {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center
+}
+#app.mobile .transfer-heading>.request-page-actions {display:contents}
+#app.mobile .transfer-heading .request-mode {grid-column:2;grid-row:1;justify-self:end}
+#app.mobile .transfer-heading .request-new-transfer {grid-column:1;grid-row:2;justify-self:stretch;white-space:normal}
+#app.mobile .transfer-heading .filter-control {grid-column:2;grid-row:2;justify-self:end}
+#app.mobile .request-page-actions .outline,#app.mobile .request-page-actions .primary,#app.mobile .page-title .filter-control,#app.mobile .transfer-heading .request-mode,#app.mobile .transfer-heading .request-new-transfer,#app.mobile .transfer-heading .filter-control {
+ min-height:44px;padding:8px 10px;font-size:12px;gap:6px;border-radius:var(--radius-control)
+}
+#app.mobile .transfer-heading .icon {width:17px;height:17px}
+
+/* V1 refinements: semantic states, consistent feedback, and accessible actions. */
+.shift-status {display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:12px;line-height:1.4;vertical-align:middle}
+.shift-status .icon {width:15px;height:15px;flex:none}
+.shift-status>span {min-width:0;overflow-wrap:anywhere}
+.ms-empty {display:grid;justify-items:center;gap:8px;padding:32px 16px;text-align:center;color:var(--muted)}
+.ms-empty>.icon {width:26px;height:26px}
+.ms-empty b {font-weight:600;color:var(--ink)}
+.ms-empty .link {min-height:44px}
+.card.ms-notice {display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px}
+.ms-notice-symbol {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:var(--light);color:var(--action-blue)}
+.ms-notice-symbol .icon {width:20px;height:20px}
+.ms-notice-copy {display:grid;gap:3px;flex:1;min-width:0}
+.ms-notice-copy b {font-weight:600;line-height:1.4}
+.ms-notice-copy small {font-size:12px}
+.ms-notice-action {flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.ms-notice.warning {background:#fff9e9;border-color:#f0dfb9;color:#80501a}
+.ms-notice.warning .ms-notice-symbol {background:#fff1cf;color:var(--amber)}
+.ms-notice.warning small {color:#80501a}
+.ms-notice.success {background:#effaf4;border-color:#cceada;color:var(--green)}
+.ms-notice.success .ms-notice-symbol {background:#e8f7ef;color:var(--green)}
+.month-status {gap:3px}
+.pending-indicator {color:var(--amber);display:inline-flex;align-items:center;flex:none}
+.pending-indicator .icon {width:13px;height:13px}
+.calendar-pending {display:block;color:var(--amber);font-size:11px;font-weight:550;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.list-status .calendar-pending {margin-top:4px}
+.week-status .calendar-pending {margin-top:3px}
+.inset.pending-note .link {display:block;min-height:44px;text-align:left}
+.close-btn,.request-close,.list-detail-btn,.notification-toggle {min-width:44px;min-height:44px}
+#app.mobile .ms-notice {flex-wrap:wrap;gap:8px;padding:12px}
+#app.mobile .ms-notice-symbol {width:30px;height:30px}
+#app.mobile .ms-notice-symbol .icon {width:17px;height:17px}
+#app.mobile .ms-notice-copy b {font-size:13px}
+#app.mobile .ms-notice-action {margin-left:38px;font-size:12px}
+#app.mobile .pending-indicator .icon {width:10px;height:10px}
+#app.mobile .calendar-pending {font-size:10px}

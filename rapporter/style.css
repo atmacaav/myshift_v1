@@ -1,0 +1,67 @@
+/* Report-specific layout; the card, table, filter and details patterns are shared with Vagtbytte. */
+.report-notice {display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px;background:#fff9e9;border-color:#f0dfb9}
+.report-notice-icon {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;color:#b87916;background:#fff1cf}
+.report-notice-icon .icon {width:20px;height:20px}
+.report-notice-copy {display:grid;gap:4px;flex:1;min-width:0}
+.report-notice-copy b {font-weight:600;color:#80501a;font-size:14px}
+.report-notice-copy small {font-size:12px;color:#80501a;line-height:1.45}
+.report-notice-link {display:flex;align-items:center;gap:6px;min-height:36px;font-size:13px;font-weight:550;white-space:nowrap;flex:none}
+.report-notice-link .icon {width:16px;height:16px}
+.report-filter-fields {grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Five columns: shift, status, started, submitted, details. */
+.report-table th:nth-child(1) {width:28%}
+.report-table th:nth-child(2) {width:26%}
+.report-table th:nth-child(3) {width:18%}
+.report-table th:nth-child(4) {width:18%}
+.report-table th:nth-child(5) {width:10%}
+.report-table td {vertical-align:middle}
+.report-table .detail-heading,.report-table .report-details-cell {text-align:center}
+.report-shift {display:grid;gap:3px;min-width:0}
+.report-table td .report-shift-id {font-size:12px;color:var(--blue);font-weight:550;white-space:nowrap}
+.report-location {display:flex;align-items:center;gap:7px;color:#171717;font-size:15px;line-height:1.45;font-weight:650;overflow-wrap:anywhere}
+.report-shift-date,.report-shift-time {font-variant-numeric:tabular-nums}
+.report-stamp {display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.stamp-date {font-size:13px;font-weight:500;line-height:1.45;color:#334155}
+.report-table td .stamp-time {font-size:12px;color:#64748b}
+.report-full-text {white-space:pre-wrap;overflow-wrap:anywhere;color:#334155;font-size:14px;line-height:1.75}
+.report-timeline {display:grid;gap:0}
+.report-step {position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;min-height:58px;padding-bottom:16px}
+.report-step:not(:last-child)::after {content:"";position:absolute;left:15.5px;top:31px;bottom:0;width:1px;background:#8ad6be}
+.report-step:last-child {min-height:32px;padding-bottom:0}
+.report-step-icon {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;z-index:1}
+.report-step-icon .icon {width:16px;height:16px}
+.report-step-icon.complete {background:#059669;color:white}
+.report-step-icon.waiting {background:#edf5fe;color:var(--blue)}
+.report-step>div {display:grid;align-content:start;gap:4px;padding-top:5px}
+.report-step b {font-size:14px;font-weight:550}
+.report-step small {font-size:12px;color:#64748b}
+@media(min-width:768px) and (max-width:950px){
+ .report-table th,.report-table td {padding-left:9px;padding-right:9px}
+ .report-table th:nth-child(1) {width:27%}
+ .report-table th:nth-child(2) {width:27%}
+ .report-table th:nth-child(3),.report-table th:nth-child(4) {width:18%}
+ .report-table th:nth-child(5) {width:10%}
+ .report-location {font-size:14px}
+ .stamp-date {font-size:12px}
+}
+.mobile .report-notice {flex-wrap:wrap;gap:8px;padding:12px}
+.mobile .report-notice-icon {width:31px;height:31px}
+.mobile .report-notice-icon .icon {width:17px;height:17px}
+.mobile .report-notice-copy b {font-size:13px}
+.mobile .report-notice-copy small {font-size:11px}
+.mobile .report-notice-link {margin-left:39px;font-size:12px;min-height:28px}
+.mobile .report-filter-fields label:first-child {grid-column:1/-1}
+.mobile .report-filter-fields label:last-child {grid-column:1/-1}
+/* Retain the same five fields on narrow screens, without horizontal scrolling. */
+.mobile .report-table tr {grid-template-areas:"shift status" "started submitted" ". details";gap:10px 12px}
+.mobile .report-shift-cell {grid-area:shift}
+.mobile .report-status-cell {grid-area:status;text-align:right;align-self:start}
+.mobile .report-started-cell,.mobile .report-submitted-cell {border-top:1px solid #eef0f3;padding-top:10px}
+.mobile .report-started-cell {grid-area:started}
+.mobile .report-submitted-cell {grid-area:submitted}
+.mobile .report-started-cell::before,.mobile .report-submitted-cell::before {content:attr(data-label);display:block;font-size:11px;color:#64748b;margin-bottom:4px}
+.mobile .report-table .report-details-cell {grid-area:details;align-self:end;text-align:right}
+.mobile .report-table td .report-shift-id {font-size:11px}
+.mobile .report-location {font-size:14px}
+.mobile .stamp-date {font-size:12px}
+.mobile .report-table td .stamp-time {font-size:11px}

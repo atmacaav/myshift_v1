@@ -1,0 +1,22 @@
+
+/* The exact same header and responsive nav are used on both pages. */
+nav .nav-item, footer .nav-item {
+ display:flex; align-items:center; justify-content:center; gap:7px;
+ border:0; border-radius:8px; background:transparent; color:var(--muted);
+ font:inherit; font-size:12px; text-decoration:none; padding:12px 8px;
+ white-space:nowrap; min-height:42px; cursor:pointer;
+}
+nav .nav-item span, footer .nav-item span {padding:0; background:none; color:inherit; display:inline; font-size:inherit}
+nav .nav-item.is-active,footer .nav-item.is-active {background:var(--light);color:var(--blue);font-weight:600}
+nav .nav-item:disabled,footer .nav-item:disabled {background:transparent!important;color:var(--muted)!important;cursor:default}
+.nav-item:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+footer .nav-item {flex:1; flex-direction:column; gap:5px; padding:8px 3px; font-size:10px; min-width:0}
+footer .nav-item .icon {width:18px;height:18px}
+footer {position:sticky;bottom:0;z-index:5}
+
+/* The mobile overflow menu keeps the existing five-tab navigation. */
+footer .nav-more {position:relative;flex:1;min-width:0}
+footer .nav-more summary {list-style:none;height:100%}
+footer .nav-more summary::-webkit-details-marker {display:none}
+footer .nav-more-menu {position:absolute;right:4px;bottom:calc(100% + 10px);width:170px;max-width:calc(100vw - 32px);background:white;border:1px solid var(--border);border-radius:13px;padding:5px;box-shadow:0 6px 24px #17203320}
+footer .nav-more-menu .nav-item {flex-direction:row;justify-content:flex-start;gap:8px;font-size:13px;width:100%;padding:10px;min-height:44px}
